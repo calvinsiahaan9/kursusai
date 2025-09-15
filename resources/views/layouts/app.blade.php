@@ -10,8 +10,8 @@
     <style>
         .logo-navbar {
         height: 60px;       /* pas dengan navbar Bootstrap (56px) */
-        width: auto;        /* biar proporsional */
-        margin-right: 6px;  /* rapat dengan teks */
+        width: 120px;        /* biar proporsional */
+        margin-right: 1px;  /* rapat dengan teks */
     }
 
     .brand-text {
@@ -634,6 +634,9 @@
         }
     </style>
     @stack('styles')
+    @if(request()->is('courses*'))
+    <link href="{{ asset('css/courses.css') }}" rel="stylesheet">
+    @endif
 </head>
 <body>
     @include('partials.navigation')
@@ -805,7 +808,86 @@
         
         // Initial update
         updateActiveNav();
-        
+
+        //Kursus
+        .section-title {
+        position: relative;
+        padding-bottom: 20px;
+        margin-bottom: 40px;
+        text-align: center;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        border-radius: 10px;
+    }
+
+
+    /* Pastikan navigation height konsisten */
+    .navbar {
+        min-height: 70px;
+        height: auto;
+    }
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        height: 50px;
+    }
+
+    .logo-navbar {
+        height: 40px;
+        width: auto;
+        margin-right: 10px;
+    }
+
+    .brand-text {
+        font-weight: 700;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+        /* Perbaikan untuk navigation fixed */
+    .courses-page {
+        background: linear-gradient(135deg, 
+            rgba(99, 102, 241, 0.03) 0%, 
+            rgba(139, 92, 246, 0.03) 50%, 
+            rgba(248, 249, 250, 0.8) 100%);
+        min-height: 100vh;
+        padding-top: 120px !important; /* Pastikan padding cukup */
+        margin-top: 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Scroll padding untuk semua halaman */
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    /* Untuk judul khusus di halaman kursus */
+    .page-header {
+        padding-top: 80px;
+        margin-top: -60px;
+    }
+
+    /* Pastikan content tidak tertutup navigation */
+    .container.content-wrapper {
+        position: relative;
+        z-index: 10;
+    }
         // Navbar scroll effect
         const navbar = document.querySelector('.navbar');
         window.addEventListener('scroll', function() {
@@ -818,6 +900,6 @@
             }
         });
     });
-</script>
+        </script>
 </body>
 </html>

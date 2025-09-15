@@ -27,15 +27,54 @@
         
         <div class="hero-content">
             <h1 class="display-3 fw-bold mb-4 animate-fade-in-up">Temukan Kursus AI Terbaik</h1>
-            <p class="lead mb-4 fs-4 animate-fade-in-up delay-1">Portal rekomendasi kursus kecerdasan buatan dari berbagai platform terpercaya</p>
-            <div class="animate-fade-in-up delay-2">
-                <a href="#courses" class="btn btn-light btn-lg px-5 me-3">
-                    <i class="fas fa-graduation-cap me-2"></i>Jelajahi Kursus
+            <h4 id="tagline" class="tagline">Belajar AI, Mudah & Terpercaya</h4>
+
+            <style>
+            .tagline {
+                font-weight: 700;
+                font-size: 2rem;
+                animation: zoom 1s ease-in-out;
+                display: inline-block;
+            }
+
+            @keyframes zoom {
+                0% { transform: scale(0.8); opacity: 0; }
+                50% { transform: scale(1.1); opacity: 1; }
+                100% { transform: scale(1); opacity: 1; }
+            }
+            </style>
+
+            <script>
+            const texts = [
+                "Belajar AI, Mudah & Terpercaya",
+                "Satu Portal, Semua Kursus AI Terbaik",
+                "Rekomendasi Cerdas untuk Belajar AI"
+            ];
+
+            let index = 0;
+            const tagline = document.getElementById("tagline");
+
+            function changeText() {
+                tagline.textContent = texts[index];
+                tagline.style.animation = "none"; // reset animasi
+                tagline.offsetHeight; // trigger reflow
+                tagline.style.animation = "zoom 1s ease-in-out";
+
+                index = (index + 1) % texts.length;
+            }
+
+            setInterval(changeText, 3000); // ganti tiap 3 detik
+            </script>
+
+            <div class="animate-fade-in-up delay-2 d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3 mt-4">
+                <a href="/courses" class="btn btn-light btn-lg px-5">
+        <i class="fas fa-graduation-cap me-2"></i>Jelajahi Kursus
                 </a>
-                <a href="#why-choose" class="btn btn-outline-light btn-lg px-5">
-                    <i class="fas fa-newspaper me-2"></i>Baca Artikel
-                </a>
-            </div>
+    <a href="#news" class="btn btn-outline-light btn-lg px-5">
+        <i class="fas fa-newspaper me-2"></i>Baca Artikel
+    </a>
+</div>
+
         </div>
     </div>
 </section>
@@ -99,6 +138,43 @@
         <div class="col-lg-6 text-center">
             <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI Education" class="img-fluid rounded-3" style="max-height: 400px;">
         </div>
+    </div>
+</section>
+
+<!-- News / Artikel Section -->
+<section id="news" class="container py-5">
+    <h2 class="section-title">Artikel & Berita Terbaru</h2>
+    <div class="row">
+        @foreach($articles as $article)
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                @if($article->image)
+                <img src="{{ asset('images/' . $article->image) }}" 
+                     class="card-img-top" 
+                     alt="{{ $article->title }}" 
+                     style="max-height: 200px; object-fit: cover;">
+                @endif
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ $article->title }}</h5>
+                    <p class="card-text text-muted">
+                        {{ Str::limit($article->content, 100) }}
+                    </p>
+                    <a href="{{ route('articles.show', $article->id) }}" 
+                       class="btn btn-outline-primary mt-auto">
+                        Baca Selengkapnya
+                    </a>
+                </div>
+                <div class="card-footer text-muted">
+                    Dipublikasikan: {{ $article->created_at->format('d M Y') }}
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-4">
+        {{ $articles->links() }}
     </div>
 </section>
 
@@ -182,56 +258,56 @@
         </p>
         
         <div class="tools-carousel-container">
-            <div class="tools-carousel">
-                <!-- Duplicate set untuk animasi continuous -->
-                @foreach([
-                    ['icon' => 'fab fa-google', 'name' => 'TensorFlow', 'color' => '#FF6F00'],
-                    ['icon' => 'fab fa-meta', 'name' => 'PyTorch', 'color' => '#EE4C2C'],
-                    ['icon' => 'fas fa-eye', 'name' => 'OpenCV', 'color' => '#5DADE2'],
-                    ['icon' => 'fas fa-language', 'name' => 'Hugging Face', 'color' => '#FFD700'],
-                    ['icon' => 'fas fa-video', 'name' => 'Runway ML', 'color' => '#9B59B6'],
-                    ['icon' => 'fas fa-robot', 'name' => 'GPT-4', 'color' => '#3498DB'],
-                    ['icon' => 'fas fa-image', 'name' => 'DALL-E', 'color' => '#E74C3C'],
-                    ['icon' => 'fas fa-music', 'name' => 'Jukebox', 'color' => '#2ECC71'],
-                    ['icon' => 'fas fa-chart-bar', 'name' => 'DataRobot', 'color' => '#F39C12'],
-                    ['icon' => 'fab fa-microsoft', 'name' => 'Azure AI', 'color' => '#0078D4'],
-                    ['icon' => 'fas fa-brain', 'name' => 'Scikit-learn', 'color' => '#1E8449']
-                ] as $tool)
-                <div class="tool-item">
-                    <div class="tool-logo" style="color: {{ $tool['color'] }};">
-                        <i class="{{ $tool['icon'] }}"></i>
-                    </div>
-                    <div class="tool-name">{{ $tool['name'] }}</div>
-                </div>
-                @endforeach
-                
-                <!-- Duplicate set untuk animasi seamless -->
-                @foreach([
-                    ['icon' => 'fab fa-google', 'name' => 'TensorFlow', 'color' => '#FF6F00'],
-                    ['icon' => 'fab fa-meta', 'name' => 'PyTorch', 'color' => '#EE4C2C'],
-                    ['icon' => 'fas fa-eye', 'name' => 'OpenCV', 'color' => '#5DADE2'],
-                    ['icon' => 'fas fa-language', 'name' => 'Hugging Face', 'color' => '#FFD700'],
-                    ['icon' => 'fas fa-video', 'name' => 'Runway ML', 'color' => '#9B59B6'],
-                    ['icon' => 'fas fa-robot', 'name' => 'GPT-4', 'color' => '#3498DB'],
-                    ['icon' => 'fas fa-image', 'name' => 'DALL-E', 'color' => '#E74C3C'],
-                    ['icon' => 'fas fa-music', 'name' => 'Jukebox', 'color' => '#2ECC71'],
-                    ['icon' => 'fas fa-chart-bar', 'name' => 'DataRobot', 'color' => '#F39C12'],
-                    ['icon' => 'fab fa-microsoft', 'name' => 'Azure AI', 'color' => '#0078D4'],
-                    ['icon' => 'fas fa-brain', 'name' => 'Scikit-learn', 'color' => '#1E8449']
-                ] as $tool)
-                <div class="tool-item">
-                    <div class="tool-logo" style="color: {{ $tool['color'] }};">
-                        <i class="{{ $tool['icon'] }}"></i>
-                    </div>
-                    <div class="tool-name">{{ $tool['name'] }}</div>
-                </div>
-                @endforeach
+    <div class="tools-carousel">
+        <!-- Duplicate set untuk animasi continuous -->
+        @foreach([
+            ['icon' => 'fab fa-google', 'name' => 'TensorFlow', 'color' => '#FF6F00', 'url' => 'https://www.tensorflow.org/'],
+            ['icon' => 'fab fa-meta', 'name' => 'PyTorch', 'color' => '#EE4C2C', 'url' => 'https://pytorch.org/'],
+            ['icon' => 'fas fa-eye', 'name' => 'OpenCV', 'color' => '#5DADE2', 'url' => 'https://opencv.org/'],
+            ['icon' => 'fas fa-language', 'name' => 'Hugging Face', 'color' => '#FFD700', 'url' => 'https://huggingface.co/'],
+            ['icon' => 'fas fa-video', 'name' => 'Runway ML', 'color' => '#9B59B6', 'url' => 'https://runwayml.com/'],
+            ['icon' => 'fas fa-robot', 'name' => 'GPT-4', 'color' => '#3498DB', 'url' => 'https://openai.com/gpt-4'],
+            ['icon' => 'fas fa-image', 'name' => 'DALL-E', 'color' => '#E74C3C', 'url' => 'https://openai.com/dall-e'],
+            ['icon' => 'fas fa-music', 'name' => 'Jukebox', 'color' => '#2ECC71', 'url' => 'https://openai.com/research/jukebox'],
+            ['icon' => 'fas fa-chart-bar', 'name' => 'DataRobot', 'color' => '#F39C12', 'url' => 'https://www.datarobot.com/'],
+            ['icon' => 'fab fa-microsoft', 'name' => 'Azure AI', 'color' => '#0078D4', 'url' => 'https://azure.microsoft.com/en-us/solutions/ai/'],
+            ['icon' => 'fas fa-brain', 'name' => 'Scikit-learn', 'color' => '#1E8449', 'url' => 'https://scikit-learn.org/']
+        ] as $tool)
+        <a href="{{ $tool['url'] }}" target="_blank" rel="noopener noreferrer" class="tool-item text-decoration-none">
+            <div class="tool-logo" style="color: {{ $tool['color'] }};">
+                <i class="{{ $tool['icon'] }}"></i>
             </div>
-        </div>
+            <div class="tool-name text-dark">{{ $tool['name'] }}</div>
+        </a>
+        @endforeach
         
-        <div class="text-center mt-5">
-            <p class="text-muted">* Dan puluhan tools AI lainnya yang akan Anda pelajari dalam kursus</p>
-        </div>
+        <!-- Duplicate set untuk animasi seamless -->
+        @foreach([
+            ['icon' => 'fab fa-google', 'name' => 'TensorFlow', 'color' => '#FF6F00', 'url' => 'https://www.tensorflow.org/'],
+            ['icon' => 'fab fa-meta', 'name' => 'PyTorch', 'color' => '#EE4C2C', 'url' => 'https://pytorch.org/'],
+            ['icon' => 'fas fa-eye', 'name' => 'OpenCV', 'color' => '#5DADE2', 'url' => 'https://opencv.org/'],
+            ['icon' => 'fas fa-language', 'name' => 'Hugging Face', 'color' => '#FFD700', 'url' => 'https://huggingface.co/'],
+            ['icon' => 'fas fa-video', 'name' => 'Runway ML', 'color' => '#9B59B6', 'url' => 'https://runwayml.com/'],
+            ['icon' => 'fas fa-robot', 'name' => 'GPT-4', 'color' => '#3498DB', 'url' => 'https://openai.com/gpt-4'],
+            ['icon' => 'fas fa-image', 'name' => 'DALL-E', 'color' => '#E74C3C', 'url' => 'https://openai.com/dall-e'],
+            ['icon' => 'fas fa-music', 'name' => 'Jukebox', 'color' => '#2ECC71', 'url' => 'https://openai.com/research/jukebox'],
+            ['icon' => 'fas fa-chart-bar', 'name' => 'DataRobot', 'color' => '#F39C12', 'url' => 'https://www.datarobot.com/'],
+            ['icon' => 'fab fa-microsoft', 'name' => 'Azure AI', 'color' => '#0078D4', 'url' => 'https://azure.microsoft.com/en-us/solutions/ai/'],
+            ['icon' => 'fas fa-brain', 'name' => 'Scikit-learn', 'color' => '#1E8449', 'url' => 'https://scikit-learn.org/']
+        ] as $tool)
+        <a href="{{ $tool['url'] }}" target="_blank" rel="noopener noreferrer" class="tool-item text-decoration-none">
+            <div class="tool-logo" style="color: {{ $tool['color'] }};">
+                <i class="{{ $tool['icon'] }}"></i>
+            </div>
+            <div class="tool-name text-dark">{{ $tool['name'] }}</div>
+        </a>
+        @endforeach
     </div>
+</div>
+
+<div class="text-center mt-5">
+    <p class="text-muted">* Dan puluhan tools AI lainnya yang akan Anda pelajari dalam kursus</p>
+</div>
+</div>
 </section>
 @endsection
